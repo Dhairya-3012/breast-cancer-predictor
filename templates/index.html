@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bio-ANN Predictor</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background: #f4f7f6;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Breast Cancer Diagnostic (ANN)</h2>
+        <p>Paste the 30 comma-separated biological features below:</p>
+        <form action="/predict" method="post">
+            <textarea name="csv_data" placeholder="e.g. 17.99, 10.38, 122.8..."></textarea><br>
+            <button type="submit" class="btn">Predict Diagnosis</button>
+        </form>
+        {% if prediction_text %}
+        <h3>Result: {{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+
+</html>
